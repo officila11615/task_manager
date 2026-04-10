@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Task Manager</title>
+  <meta name="description" content="A professional task manager to create, view, update and delete tasks." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background animated blobs -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">TaskFlow</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-filter="all" id="nav-all">
+          <span class="nav-icon">⊞</span>
+          <span>All Tasks</span>
+          <span class="nav-badge" id="badge-all">0</span>
+        </button>
+        <button class="nav-item" data-filter="incomplete" id="nav-incomplete">
+          <span class="nav-icon">◷</span>
+          <span>In Progress</span>
+          <span class="nav-badge" id="badge-incomplete">0</span>
+        </button>
+        <button class="nav-item" data-filter="completed" id="nav-completed">
+          <span class="nav-icon">✓</span>
+          <span>Completed</span>
+          <span class="nav-badge" id="badge-completed">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-stats">
+        <p class="stats-label">Completion Rate</p>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+        <p class="stats-value" id="progress-label">0%</p>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+
+      <!-- Top bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title">My Tasks</h1>
+          <p class="page-date" id="today-date"></p>
+        </div>
+        <button class="btn-primary" id="open-add-btn">
+          <span>+</span> New Task
+        </button>
+      </header>
+
+      <!-- Error -->
+      <div id="error-banner" class="error-banner hidden">
+        <span>⚠</span>
+        <span id="error-banner-msg">Could not connect to the server.</span>
+      </div>
+
+      <!-- Task list -->
+      <section class="task-section">
+        <div id="loading-state" class="empty-state">
+          <div class="spinner"></div>
+          <p>Loading tasks…</p>
+        </div>
+
+        <ul id="task-list" class="task-list"></ul>
+
+        <div id="empty-state" class="empty-state hidden">
+          <div class="empty-icon">📋</div>
+          <p class="empty-title">No tasks found</p>
+          <p class="empty-sub">Click <strong>New Task</strong> to get started.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Add Task Modal -->
+  <div id="add-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+    <div class="modal-box" id="add-modal-box">
+      <div class="modal-header">
+        <h2 id="add-modal-title">New Task</h2>
+        <button class="modal-close" id="close-add-btn" aria-label="Close">✕</button>
+      </div>
+      <form id="task-form">
+        <label class="field-label" for="task-input">Task Title</label>
+        <input
+          type="text"
+          id="task-input"
+          class="field-input"
+          placeholder="e.g. Review pull requests…"
+          maxlength="200"
+          autocomplete="off"
+          required
+        />
+        <p class="field-error hidden" id="form-error"></p>
+        <button type="submit" class="btn-primary full-width" id="add-btn">
+          Add Task
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Task Modal -->
+  <div id="edit-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="modal-box" id="edit-modal-box">
+      <div class="modal-header">
+        <h2 id="edit-modal-title">Edit Task</h2>
+        <button class="modal-close" id="close-edit-btn" aria-label="Close">✕</button>
+      </div>
+      <form id="edit-form">
+        <label class="field-label" for="edit-input">Task Title</label>
+        <input
+          type="text"
+          id="edit-input"
+          class="field-input"
+          maxlength="200"
+          required
+        />
+        <p class="field-error hidden" id="edit-error"></p>
+        <button type="submit" class="btn-primary full-width" id="save-edit-btn">
+          Save Changes
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div id="delete-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal-box small" id="delete-modal-box">
+      <div class="modal-header">
+        <h2 id="delete-modal-title">Delete Task?</h2>
+        <button class="modal-close" id="close-delete-btn" aria-label="Close">✕</button>
+      </div>
+      <p class="delete-msg">This action cannot be undone. The task will be permanently removed.</p>
+      <div class="delete-actions">
+        <button class="btn-ghost" id="cancel-delete-btn">Cancel</button>
+        <button class="btn-danger" id="confirm-delete-btn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
